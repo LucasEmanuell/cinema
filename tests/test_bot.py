@@ -97,8 +97,8 @@ def test_chunk_respects_limit():
 
 
 def test_digest_due():
-    wed_14 = datetime.fromisoformat("2026-11-18T14:00:00-03:00")
-    wed_12 = datetime.fromisoformat("2026-11-18T12:00:00-03:00")
+    wed_14 = datetime.fromisoformat("2026-11-18T16:00:00-03:00")
+    wed_12 = datetime.fromisoformat("2026-11-18T15:59:00-03:00")
     thu = datetime.fromisoformat("2026-11-19T10:00:00-03:00")
     assert bot.digest_due(wed_14, None)
     assert not bot.digest_due(wed_14, bot.digest_key(wed_14.date()))
@@ -114,8 +114,8 @@ def test_week_start_is_next_thursday():
 def test_check_interval_faster_in_publish_window():
     at = datetime.fromisoformat
     assert bot.check_interval(at("2026-11-16T21:00:00-03:00")) == bot.CHECK_EVERY_PUBLISH
-    assert bot.check_interval(at("2026-11-18T12:59:00-03:00")) == bot.CHECK_EVERY_PUBLISH
-    assert bot.check_interval(at("2026-11-18T13:00:00-03:00")) == bot.CHECK_EVERY
+    assert bot.check_interval(at("2026-11-18T15:59:00-03:00")) == bot.CHECK_EVERY_PUBLISH
+    assert bot.check_interval(at("2026-11-18T16:00:00-03:00")) == bot.CHECK_EVERY
     assert bot.check_interval(at("2026-11-16T19:59:00-03:00")) == bot.CHECK_EVERY
     assert bot.check_interval(at("2026-11-21T12:00:00-03:00")) == bot.CHECK_EVERY
 
@@ -212,7 +212,7 @@ def test_watch_job_notifies_once(st, tg):
 
 def test_digest_sends_once_per_week(st, tg):
     st.toggle_fav(1, "T")
-    wed = datetime.fromisoformat("2026-11-18T14:00:00-03:00")
+    wed = datetime.fromisoformat("2026-11-18T16:00:00-03:00")
     day = {"movies": [{"id": "1", "title": "A"}]}
     with patch("core.api_theaters", return_value=[{"id": "T", "name": "Cine"}]), \
          patch("core.api_sessions_by_theater", return_value=day) as sess, \

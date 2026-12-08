@@ -40,10 +40,12 @@ TTL = {
 LOCAL_TZ = timezone(timedelta(hours=-3))   # Fortaleza
 
 # ingresso.com publishes the next cinema week (Thu→Wed) between Monday ~20h and
-# Wednesday ~13h local time (measured with tools/watch_schedule.py). Inside that
+# Wednesday ~16h local time (measured with tools/watch_schedule.py: big chains
+# publish Mon night/Tue early, small ones Tue night → Wed afternoon; latest seen
+# Wed 14:40). Inside that
 # window schedules change often, so they are cached for less time.
 PUBLISH_START = (0, 20)    # (weekday, hour): Monday 20h
-PUBLISH_END   = (2, 13)    # Wednesday 13h
+PUBLISH_END   = (2, 16)    # Wednesday 16h
 SESSIONS_TTL_PUBLISH = 300
 
 
