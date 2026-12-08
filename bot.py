@@ -40,9 +40,9 @@ import events
 
 TZ = timezone(timedelta(hours=-3))
 DIGEST_WEEKDAY = int(os.environ.get("DIGEST_WEEKDAY", 2))   # Monday=0 → Wednesday
-DIGEST_HOUR = int(os.environ.get("DIGEST_HOUR", 13))        # grid is complete by Wed ~13h
+DIGEST_HOUR = int(os.environ.get("DIGEST_HOUR", 16))        # small cinemas finish by Wed ~15h
 CHECK_EVERY = 3600
-CHECK_EVERY_PUBLISH = 1200      # Mon 20h → Wed 13h, while the next week's grid is published
+CHECK_EVERY_PUBLISH = 1200      # Mon 20h → Wed 16h, while the next week's grid is published
 WEEK_START_WEEKDAY = 3          # cinema week starts on Thursday
 GRID_DAYS = 7
 MAX_MSG = 3800
